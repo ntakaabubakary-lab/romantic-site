@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<title>Kwa Ajili Yako ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial;
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    overflow:hidden;
+}
+
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    width:80%;
+}
+
+h1{
+    color:white;
+    font-size:2em;
+    text-shadow:2px 2px 10px black;
+}
+
+p{
+    color:white;
+    font-size:1.1em;
+    line-height:1.7em;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#333;
+    color:white;
+    position:absolute;
+}
+
+#final{
+    display:none;
+    color:white;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 MUSIC (weka file ya mp3 kwenye folder) -->
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<h1>Hey Wewe ❤️</h1>
+
+<p>
+Tangu siku niliyokufahamu, kuna kitu ndani yangu kilibadilika.  
+Sijui ni vipi kueleza vizuri, lakini uwepo wako umekuwa wa thamani sana kwangu.  
+
+Tabasamu lako lina faraja ya ajabu, na moyo wako una upendo wa kweli.  
+Kila ninapokuwaza nahisi amani ambayo sikuwahi kuipata kabla.  
+
+Sio tu kwamba nakupenda kwa sura yako, bali kwa jinsi ulivyo ndani.  
+Wewe ni mtu wa kipekee sana kuliko maneno yanaweza kueleza.  
+
+Nimekuandika haya nikiwa mkweli kabisa na moyo wangu ❤️
+</p>
+
+<h2 style="color:white;">Je, utanipokea? ❤️</h2>
+
+<button id="yes" onclick="yesClicked()">NDIYO ❤️</button>
+<button id="no" onmouseover="moveNo()">HAPANA 💔</button>
+
+<div id="final">
+<h2>Asante sana ❤️</h2>
+
+<p>
+Nashukuru kwa kunisikiliza.  
+Nitaendelea kukuheshimu na kukuthamini daima.  
+Umefanya moyo wangu ujisikie vizuri leo.  
+
+Wewe ni wa kipekee sana kuliko unavyofikiri ❤️
+</p>
+
+<h3>— Abuu Father of Romance ❤️</h3>
+</div>
+
+</div>
+
+<script>
+// NO button moves
+function moveNo(){
+    let btn = document.getElementById("no");
+    btn.style.top = Math.random()*80 + "vh";
+    btn.style.left = Math.random()*80 + "vw";
+}
+
+// YES button
+function yesClicked(){
+    document.getElementById("final").style.display = "block";
+}
+
+// floating hearts
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.style.position = "absolute";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.top = "100vh";
+    heart.style.fontSize = Math.random()*20+10+"px";
+    heart.style.animation = "float 6s linear";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
